@@ -3,413 +3,760 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e13">
+<meta name="theme-color" content="#080c11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="الكوره مع حامد ف الملعب — نتايج ماتشات اليوم لايف">
+<meta name="description" content="الكوره مع حامد ف الملعب — نتايج الماتشات لايف، وكل ماتش بتفاصيله">
 <title>الكوره مع حامد ف الملعب</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2322c55e'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%230a0e13'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2322c55e'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23080c11'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0a0e13;
-    --card:#121a23;
-    --card2:#16202b;
-    --line:#1e2a36;
-    --tx:#e9eff7;
-    --tx2:#93a4b6;
-    --tx3:#5f7083;
+    --bg:#070b10;
+    --card:rgba(18,26,35,.78);
+    --card2:rgba(24,34,45,.9);
+    --line:rgba(255,255,255,.07);
+    --line2:rgba(255,255,255,.12);
+    --tx:#eaf1f8;
+    --tx2:#9aabbd;
+    --tx3:#65788c;
     --live:#22c55e;
-    --live-dim:#16321f;
+    --live-dim:rgba(34,197,94,.13);
+    --gold:#e3c274;
     --amber:#f5a524;
+    --red:#ef4444;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    background:var(--bg);
     color:var(--tx);
     font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
-    font-size:15px;
-    line-height:1.45;
-    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    font-size:15px;line-height:1.45;
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 620px at 12% -12%, rgba(34,197,94,.11), transparent 62%),
+      radial-gradient(900px 520px at 88% -8%, rgba(56,189,248,.09), transparent 62%),
+      radial-gradient(900px 700px at 50% 112%, rgba(227,194,116,.07), transparent 66%),
+      linear-gradient(180deg,#0b1118 0%, #080d13 42%, #05080c 100%);
+    background-attachment:fixed;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
     overscroll-behavior-y:contain;
+  }
+  /* أرضية ملعب خفيفة تحت + إضاءة كشافات فوق */
+  body::before{
+    content:"";position:fixed;left:0;right:0;bottom:0;height:44vh;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.020) 0 44px, transparent 44px 88px),
+      radial-gradient(130% 100% at 50% 100%, rgba(34,197,94,.09), transparent 72%);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 62%);
+    mask-image:linear-gradient(180deg,transparent,#000 62%);
+  }
+  body::after{
+    content:"";position:fixed;top:-14vh;left:50%;transform:translateX(-50%);width:130vw;height:46vh;
+    pointer-events:none;z-index:0;
+    background:radial-gradient(48% 100% at 50% 0%, rgba(255,255,255,.075), transparent 72%);
   }
   a{color:inherit;text-decoration:none}
   header{
     position:sticky;top:0;z-index:20;
-    background:rgba(10,14,19,.92);
-    backdrop-filter:saturate(140%) blur(12px);
-    -webkit-backdrop-filter:saturate(140%) blur(12px);
+    background:rgba(8,12,17,.86);
+    backdrop-filter:saturate(150%) blur(14px);
+    -webkit-backdrop-filter:saturate(150%) blur(14px);
     border-bottom:1px solid var(--line);
     padding-top:env(safe-area-inset-top);
   }
-  .head-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 8px}
+  header::after{
+    content:"";display:block;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(227,194,116,.45),rgba(34,197,94,.35),transparent);
+    opacity:.7;
+  }
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px 7px}
   h1{font-size:15.5px;font-weight:800;margin:0;letter-spacing:.2px;display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 2s infinite}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 2s infinite;flex:0 0 8px}
   @keyframes pulse{
     0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
     70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}
     100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
   }
-  .updated{font-size:11.5px;color:var(--tx3);text-align:left;line-height:1.35}
+  .updated{font-size:11px;color:var(--tx3);text-align:left;line-height:1.3;flex:0 0 auto}
   .updated b{color:var(--tx2);font-weight:600}
-  .tabs{display:flex;gap:6px;padding:0 12px 10px}
-  .tab{
-    flex:1;text-align:center;padding:9px 4px;border-radius:11px;
-    background:var(--card);color:var(--tx2);font-size:13.5px;font-weight:700;
-    border:1px solid var(--line);cursor:pointer;transition:background .15s,color .15s;
-  }
-  .tab.on{background:#1c2a38;color:#fff;border-color:#2b3d4f}
-  .tab .d{display:block;font-size:10px;font-weight:500;color:var(--tx3);margin-top:2px}
-  .tab.on .d{color:#9fb4c9}
-  .filters{display:flex;gap:6px;padding:0 12px 10px}
-  .chip{
-    padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
-    background:transparent;color:var(--tx2);border:1px solid var(--line);cursor:pointer;
-  }
-  .chip.on{background:var(--live-dim);color:#7ee2a4;border-color:#245c37}
-  .livebar{
-    margin:0 12px 10px;padding:7px 12px;border-radius:11px;font-size:12.5px;
-    background:var(--live-dim);color:#8fe9b1;border:1px solid #1d4a2c;
-    display:none;align-items:center;gap:7px;
-  }
+  .backbtn{background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--tx);border-radius:10px;
+    padding:6px 11px;font-size:12.5px;font-weight:700;font-family:inherit;display:flex;align-items:center;gap:5px;cursor:pointer}
+  .nav{display:flex;gap:6px;padding:0 12px 9px}
+  .nav a{flex:1;text-align:center;padding:8px 4px;border-radius:10px;font-size:13px;font-weight:700;
+    color:var(--tx2);border:1px solid transparent}
+  .nav a.on{background:rgba(255,255,255,.07);color:#fff;border-color:var(--line2)}
+  .tabs{display:flex;gap:6px;padding:0 12px 9px}
+  .tab{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.045);
+    color:var(--tx2);font-size:13px;font-weight:700;border:1px solid var(--line);cursor:pointer;font-family:inherit}
+  .tab.on{background:rgba(255,255,255,.10);color:#fff;border-color:var(--line2)}
+  .tab .d{display:block;font-size:9.5px;font-weight:500;color:var(--tx3);margin-top:1px}
+  .tab.on .d{color:#a8bccf}
+  .filters{display:flex;gap:6px;padding:0 12px 9px}
+  .chip{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;font-family:inherit;
+    background:transparent;color:var(--tx2);border:1px solid var(--line);cursor:pointer}
+  .chip.on{background:var(--live-dim);color:#8fe9b1;border-color:rgba(34,197,94,.35)}
+  .livebar{margin:0 12px 9px;padding:7px 12px;border-radius:11px;font-size:12.5px;
+    background:var(--live-dim);color:#8fe9b1;border:1px solid rgba(34,197,94,.28);
+    display:none;align-items:center;gap:7px}
   .livebar.show{display:flex}
-  main{padding:0 10px}
-  .comp{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .comp-h{
-    display:flex;align-items:center;gap:8px;padding:10px 12px;
-    background:var(--card2);border-bottom:1px solid var(--line);
-  }
-  .comp-h .nm{font-size:13px;font-weight:800;color:#cddaea;flex:1;min-width:0;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .badge{
-    font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
-    background:var(--live-dim);color:#7ee2a4;border:1px solid #245c37;
-  }
-  .m{
-    display:grid;grid-template-columns:1fr 86px 1fr;align-items:center;
-    padding:9px 10px;border-bottom:1px solid rgba(30,42,54,.65);gap:4px;
-  }
+  main{padding:0 10px;position:relative;z-index:1}
+  .comp{margin:0 0 11px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .comp-h{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--card2);border-bottom:1px solid var(--line)}
+  .comp-h .nm{font-size:12.5px;font-weight:800;color:#d7e3ef;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--live-dim);color:#7ee2a4;border:1px solid rgba(34,197,94,.3)}
+  .m{display:grid;grid-template-columns:1fr 86px 1fr;align-items:center;padding:9px 10px;
+    border-bottom:1px solid rgba(255,255,255,.045);gap:4px;cursor:pointer;transition:background .12s}
   .m:last-child{border-bottom:none}
-  .m.live{background:rgba(34,197,94,.045)}
+  .m:active{background:rgba(255,255,255,.05)}
+  .m.live{background:rgba(34,197,94,.05)}
   .team{display:flex;align-items:center;gap:7px;min-width:0}
   .team.away{flex-direction:row-reverse}
   .team .lg{width:22px;height:22px;object-fit:contain;flex:0 0 22px;border-radius:3px}
-  .team .nm{font-size:13.5px;font-weight:600;color:#dfe8f2;
-    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
-    line-height:1.25;word-break:break-word}
+  .team .nm{font-size:13.5px;font-weight:600;color:#e2ebf4;overflow:hidden;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;word-break:break-word}
   .team.home .nm{text-align:right}
   .team.away .nm{text-align:left}
   .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0}
   .sc{font-size:17px;font-weight:800;letter-spacing:.5px;display:flex;gap:6px;align-items:baseline;color:#fff}
   .sc .sep{color:var(--tx3);font-weight:600;font-size:14px}
-  .sc.soon{font-size:13.5px;font-weight:700;color:var(--amber);letter-spacing:0}
+  .sc.soon{font-size:13.5px;font-weight:700;color:var(--gold);letter-spacing:0}
   .st{font-size:10.5px;color:var(--tx3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86px}
   .m.live .st{color:var(--live);font-weight:800}
   .m.live .sc{color:#c8f7d9}
   .empty{padding:40px 20px;text-align:center;color:var(--tx2);font-size:14px}
   .empty .big{font-size:34px;margin-bottom:10px;opacity:.55}
-  .empty button{
-    margin-top:14px;padding:10px 18px;border-radius:11px;border:1px solid #2b3d4f;
-    background:#1c2a38;color:#fff;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;
-  }
-  .err{
-    margin:12px;padding:12px 14px;border-radius:12px;background:#2a1717;border:1px solid #55282a;
-    color:#ffb4b4;font-size:13px;display:none;
-  }
+  .empty button{margin-top:14px;padding:10px 18px;border-radius:11px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.07);color:#fff;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer}
+  .err{margin:12px;padding:12px 14px;border-radius:12px;background:rgba(80,25,25,.5);border:1px solid rgba(239,68,68,.3);
+    color:#ffb4b4;font-size:13px;display:none}
   .err.show{display:block}
-  .skel{height:58px;margin:0 0 12px;border-radius:14px;
-    background:linear-gradient(90deg,#121a23 0%,#1a2531 50%,#121a23 100%);
+  .skel{height:58px;margin:0 0 11px;border-radius:14px;
+    background:linear-gradient(90deg,rgba(18,26,35,.8) 0%,rgba(30,42,55,.9) 50%,rgba(18,26,35,.8) 100%);
     background-size:200% 100%;animation:sh 1.2s infinite}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  footer{padding:18px 16px 8px;text-align:center;color:var(--tx3);font-size:11px;line-height:1.6}
+  footer{padding:16px 16px 6px;text-align:center;color:var(--tx3);font-size:11px;line-height:1.6;position:relative;z-index:1}
 
-  /* ===== intro: ball rolls in, the name comes out of it ===== */
+  /* ====== مباراة ====== */
+  .hero{margin:10px 0 12px;border-radius:18px;padding:14px 12px 12px;
+    background:linear-gradient(180deg,rgba(26,38,50,.95),rgba(14,20,27,.95));
+    border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero .comp-line{text-align:center;font-size:11.5px;color:var(--tx2);font-weight:700;margin-bottom:10px}
+  .hero .comp-line span{color:var(--gold)}
+  .sh{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;gap:6px}
+  .sh-team{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+  .sh-team img{width:46px;height:46px;object-fit:contain}
+  .sh-team .nm{font-size:13px;font-weight:700;text-align:center;line-height:1.25;color:#e8f0f8}
+  .sh-mid{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .sh-score{font-size:30px;font-weight:800;letter-spacing:1px;line-height:1}
+  .sh-status{font-size:11px;font-weight:800;color:var(--tx2)}
+  .sh-status.live{color:var(--live)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .meta span{font-size:11px;color:var(--tx2);background:rgba(255,255,255,.05);border:1px solid var(--line);
+    padding:4px 9px;border-radius:999px}
+  .card{margin:0 0 11px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.22)}
+  .card h3{margin:0;padding:10px 13px;font-size:12.5px;font-weight:800;color:#cfe0ef;
+    background:var(--card2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px}
+  .card h3 .ico{opacity:.85}
+  .card .body{padding:6px 0}
+  .note{padding:14px 14px;font-size:12.5px;color:var(--tx3);line-height:1.6}
+  .ev{display:grid;grid-template-columns:44px 22px 1fr auto;align-items:center;gap:8px;padding:7px 13px;font-size:13px}
+  .ev .min{font-size:11.5px;font-weight:800;color:var(--tx2);text-align:left}
+  .ev .ic{text-align:center;font-size:13px}
+  .ev .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ev .who small{color:var(--tx3);font-size:10.5px}
+  .ev .side{font-size:10px;color:var(--tx3);max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ev.goal .who{font-weight:800;color:#eaf6ee}
+  .halves{display:flex;gap:8px;padding:12px 13px}
+  .half{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:8px 10px;text-align:center}
+  .half .t{font-size:10.5px;color:var(--tx3);font-weight:700;margin-bottom:3px}
+  .half .v{font-size:15px;font-weight:800}
+  .lineups{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .lu{background:rgba(14,20,27,.6);padding:9px 10px}
+  .lu .t{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#dbe7f2;margin-bottom:6px}
+  .lu .t img{width:18px;height:18px;object-fit:contain}
+  .lu .f{font-size:10.5px;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .lu ul{list-style:none;margin:0;padding:0}
+  .lu li{display:flex;gap:6px;font-size:11.5px;color:#c8d6e3;padding:2.5px 0;line-height:1.3}
+  .lu li .n{color:var(--tx3);font-weight:700;min-width:16px;text-align:center}
+  .lu li .p{color:var(--tx3);font-size:10px;margin-inline-start:auto;white-space:nowrap}
+  .lu .sub-t{font-size:10.5px;color:var(--tx3);font-weight:700;margin:8px 0 4px}
+
+  /* ====== الدوريات ====== */
+  .search{padding:0 2px 10px}
+  .search input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.05);color:var(--tx);font-family:inherit;font-size:14px;outline:none}
+  .search input::placeholder{color:var(--tx3)}
+  .country{margin:0 0 11px}
+  .country h4{margin:0 0 6px;padding:0 4px;font-size:11.5px;color:var(--gold);font-weight:800;letter-spacing:.3px}
+  .crow{display:flex;align-items:center;gap:8px;padding:11px 12px;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;margin-bottom:6px;font-size:13px;cursor:pointer}
+  .crow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .crow .cnt{font-size:10.5px;color:var(--tx3);font-weight:700}
+  .crow .cnt.live{color:var(--live)}
+  .crow .arw{color:var(--tx3);font-size:12px}
+
+  /* ====== intro ====== */
   #intro{position:fixed;inset:0;pointer-events:none;z-index:60;contain:layout style}
   #intro .ipos{position:absolute;left:0;top:0;width:34px;height:34px;will-change:transform}
-  #intro .iball{width:34px;height:34px;will-change:transform,opacity;
-    filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+  #intro .iball{width:34px;height:34px;will-change:transform,opacity;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
   #intro .iball svg{display:block;width:100%;height:100%}
   #intro .iball.roll{animation:ibRoll .38s cubic-bezier(.25,.85,.3,1) forwards}
   #intro .iball.bounce{animation:ibBounce .26s ease-out 2}
   #intro .iball.gone{transition:transform .22s ease-in,opacity .22s ease-in;transform:scale(.1);opacity:0}
-  @keyframes ibRoll{
-    from{transform:translate3d(70vw,-4px,0) rotate(-540deg)}
-    to{transform:translate3d(0,0,0) rotate(0deg)}
-  }
-  @keyframes ibBounce{
-    0%{transform:translateY(0) scale(1,1)}
-    40%{transform:translateY(-9px) scale(.96,1.05)}
-    100%{transform:translateY(0) scale(1.06,.94)}
-  }
-  #intro .ititle{position:absolute;white-space:pre;text-align:right;
-    color:#fff;font-weight:800;pointer-events:none}
+  @keyframes ibRoll{from{transform:translate3d(70vw,-4px,0) rotate(-540deg)}to{transform:translate3d(0,0,0) rotate(0deg)}}
+  @keyframes ibBounce{0%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-9px) scale(.96,1.05)}100%{transform:translateY(0) scale(1.06,.94)}}
+  #intro .ititle{position:absolute;white-space:pre;text-align:right;color:#fff;font-weight:800;pointer-events:none}
   #intro .ititle .w{display:inline-block;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
   #intro.fade{transition:opacity .16s linear;opacity:0}
-
 </style>
 </head>
 <body>
 
-<div id="intro" aria-hidden="true"><div class="ipos"><div class="iball"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><clipPath id="ibclip"><circle cx="20" cy="20" r="18.3"/></clipPath></defs><circle cx="20" cy="20" r="18.3" fill="#ffffff"/><g clip-path="url(#ibclip)"><line x1="20.0" y1="10.8" x2="20.0" y2="1.8" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="28.7" y1="17.2" x2="37.3" y2="14.4" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="25.4" y1="27.4" x2="30.7" y2="34.7" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="14.6" y1="27.4" x2="9.3" y2="34.7" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="11.3" y1="17.2" x2="2.7" y2="14.4" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><polygon points="20.0,10.8 28.7,17.2 25.4,27.4 14.6,27.4 11.3,17.2" fill="#0b0f14"/></g><circle cx="20" cy="20" r="18.3" fill="none" stroke="#0b0f14" stroke-width="1.8"/></svg></div></div><div class="ititle" id="ititle"></div></div>
+<div id="intro" aria-hidden="true"><div class="ipos"><div class="iball"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><clipPath id="ibclip"><circle cx="20" cy="20" r="18.3"/></clipPath></defs><circle cx="20" cy="20" r="18.3" fill="#ffffff"/><g clip-path="url(#ibclip)"><line x1="24.1" y1="12.7" x2="30.7" y2="8.0" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="26.9" y1="21.7" x2="36.4" y2="24.8" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.0" y1="29.2" x2="20.0" y2="38.3" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="13.1" y1="21.7" x2="3.6" y2="24.8" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><line x1="15.9" y1="12.7" x2="9.3" y2="8.0" stroke="#0b0f14" stroke-width="1.7" stroke-linecap="round"/><polygon points="20.0,10.8 28.7,17.2 25.4,27.5 14.6,27.5 11.3,17.2" fill="#0b0f14"/></g><circle cx="20" cy="20" r="18.3" fill="none" stroke="#0b0f14" stroke-width="1.8"/></svg></div></div><div class="ititle" id="ititle"></div></div>
+
 <header>
   <div class="head-top">
-    <h1><span class="dot" id="dot"></span>الكوره مع حامد ف الملعب</h1>
+    <h1 id="brand"><span class="dot" id="dot"></span>الكوره مع حامد ف الملعب</h1>
     <div class="updated" id="updated">بيحمّل…</div>
   </div>
-  <div class="tabs" id="tabs">
-    <button class="tab" data-off="-1">امبارح<span class="d" data-d="-1"></span></button>
-    <button class="tab on" data-off="0">النهاردة<span class="d" data-d="0"></span></button>
-    <button class="tab" data-off="1">بكرة<span class="d" data-d="1"></span></button>
-  </div>
-  <div class="filters">
-    <button class="chip on" id="chip-main">الدوريات المهمة</button>
-    <button class="chip" id="chip-all">كل الماتشات</button>
-  </div>
-  <div class="livebar" id="livebar"></div>
+  <div id="head-nav"></div>
 </header>
 
-<div class="err" id="err">مش قادر أجيب النتايج دلوقتي. بحاول تاني…</div>
+<div class="err" id="err">مش قادر أجيب البيانات دلوقتي. بحاول تاني…</div>
 <main id="app">
   <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
 </main>
-<footer>الكوره مع حامد ف الملعب · النتايج بتتحدّث لوحدها كل ٣٠ ثانية · التوقيت بتوقيت القاهرة</footer>
+<footer>الكوره مع حامد ف الملعب · النتايج بتتحدّث لوحدها · التوقيت بتوقيت القاهرة</footer>
 
 <script>
 (function(){
   "use strict";
 
-  var API = "https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=27&timezoneName=Africa%2FCairo&userCountryId=63&sports=1";
+  var API = "https://webws.365scores.com/web/";
+  var Q   = "appTypeId=5&langId=27&timezoneName=Africa%2FCairo&userCountryId=63&sports=1";
 
-  // ترتيب الدوريات المهمة لمتابع مصري
   var PRIORITY = [552, 6994, 572, 573, 7685, 7, 11, 17, 25, 35, 649, 624, 5];
-  var EGYPT_POS = 2.5;   // أي ماتش لمنتخب مصر يطلع فوق
+  var EGYPT_POS = 2.5;
 
-  var state = { off: 0, all: false, data: null, lastOk: 0, loading: false, timer: null };
+  var S = {
+    off: 0, all: false,
+    day: {},        // offset -> payload
+    comps: null,
+    route: {v:"list"},
+    loading: false,
+    lastOk: 0,
+    game: null,
+    timer: null
+  };
+
   var $app = document.getElementById("app");
   var $updated = document.getElementById("updated");
   var $err = document.getElementById("err");
-  var $livebar = document.getElementById("livebar");
+  var $nav = document.getElementById("head-nav");
   var $dot = document.getElementById("dot");
 
-  var timeFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", hour12:true});
-  var dayFmt  = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:"Africa/Cairo", weekday:"long", day:"numeric", month:"long"});
-  var hmFmt   = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true});
-  var ymdFmt  = new Intl.DateTimeFormat("en-CA", {timeZone:"Africa/Cairo", year:"numeric", month:"2-digit", day:"2-digit"});
+  var timeFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:true});
+  var dayFmt  = new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long"});
+  var hmFmt   = new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+  var ymdFmt  = new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"});
 
-  // التاريخ الحالي في القاهرة كـ YYYY-MM-DD ثم نزيح الأيام
-  function cairoDate(offsetDays){
-    var today = ymdFmt.format(new Date()); // 2026-12-10
-    var p = today.split("-");
-    var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2], 12, 0, 0));
-    d.setUTCDate(d.getUTCDate() + offsetDays);
-    return d;
-  }
-  function apiDate(d){
-    // المصدر بيستقبل التاريخ بصيغة يوم/شهر/سنة
-    var m = ("0" + (d.getUTCMonth()+1)).slice(-2);
-    var day = ("0" + d.getUTCDate()).slice(-2);
-    return day + "/" + m + "/" + d.getUTCFullYear();
-  }
   function esc(s){
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){
       return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
     });
   }
-  function logo(c){
+  function cairoDate(off){
+    var t = ymdFmt.format(new Date()).split("-");
+    var d = new Date(Date.UTC(+t[0], +t[1]-1, +t[2], 12, 0, 0));
+    d.setUTCDate(d.getUTCDate() + off);
+    return d;
+  }
+  function apiDate(d){ // يوم/شهر/سنة
+    var m = ("0"+(d.getUTCMonth()+1)).slice(-2), day = ("0"+d.getUTCDate()).slice(-2);
+    return day + "/" + m + "/" + d.getUTCFullYear();
+  }
+  function logo(c,size){
     if(!c || !c.id) return "";
-    var v = c.imageVersion ? ("v" + c.imageVersion + "/") : "";
-    return "https://imagecache.365scores.com/image/upload/f_png,w_44,h_44,c_limit,q_auto:eco,dpr_2/" + v + "Competitors/" + c.id;
+    var v = c.imageVersion ? ("v"+c.imageVersion+"/") : "";
+    var w = size || 44;
+    return "https://imagecache.365scores.com/image/upload/f_png,w_"+w+",h_"+w+",c_limit,q_auto:eco,dpr_2/"+v+"Competitors/"+c.id;
   }
   function scoreOf(c){
     if(!c) return null;
     var s = c.score;
     if(s === null || s === undefined || s < 0) return null;
-    return Math.round(s * 100) / 100;
+    return Math.round(s*100)/100;
   }
   function isLive(g){ return g.statusGroup === 3; }
-  function isSoon(g){ return g.statusGroup === 2 || (!isLive(g) && scoreOf(g.homeCompetitor) === null && scoreOf(g.awayCompetitor) === null); }
-
+  function isSoon(g){ return g.statusGroup === 2 || (!isLive(g) && scoreOf(g.homeCompetitor)===null && scoreOf(g.awayCompetitor)===null); }
   function liveLabel(g){
     var t = g.statusText || "";
-    if(t.indexOf("استراحة") > -1 || t === "شوط") return "بين الشوطين";
+    if(t.indexOf("استراحة")>-1 || t==="شوط") return "بين الشوطين";
     var m = Math.floor(g.gameTime);
-    if(m > 0) return m + "′";
+    if(m>0) return m+"′";
     return t || "لايف";
   }
   function stateLabel(g){
     if(isLive(g)) return liveLabel(g);
     if(isSoon(g)) return timeFmt.format(new Date(g.startTime));
     var t = g.statusText || "انتهت";
-    if(t.indexOf("ركلات الترجيح") > -1) return "ركلات ترجيح";
+    if(t.indexOf("ركلات الترجيح")>-1) return "ركلات ترجيح";
     return t;
   }
-  function rankOf(cid, games){
-    var i = PRIORITY.indexOf(cid);
-    var r = i < 0 ? 1000 : i;
+  function rankOf(cid,games){
+    var i = PRIORITY.indexOf(cid), r = i<0 ? 1000 : i;
     for(var k=0;k<games.length;k++){
       var g = games[k];
-      var hn = (g.homeCompetitor && g.homeCompetitor.name) || "";
-      var an = (g.awayCompetitor && g.awayCompetitor.name) || "";
-      if(hn.indexOf("مصر") === 0 || an.indexOf("مصر") === 0){ r = Math.min(r, EGYPT_POS); }
+      var hn = (g.homeCompetitor&&g.homeCompetitor.name)||"";
+      var an = (g.awayCompetitor&&g.awayCompetitor.name)||"";
+      if(hn.indexOf("مصر")===0 || an.indexOf("مصر")===0) r = Math.min(r, EGYPT_POS);
     }
     return r;
   }
 
-  function render(){
-    var d = state.data;
-    if(!d){ return; }
-    var comps = {};
-    (d.competitions || []).forEach(function(c){ comps[c.id] = c; });
+  /* ================= router ================= */
+  function parseHash(){
+    var h = (location.hash||"").replace(/^#\/?/,"");
+    if(h.indexOf("m/")===0) return {v:"match", id:h.slice(2)};
+    if(h.indexOf("c/")===0) return {v:"comp", id:h.slice(2)};
+    if(h==="c") return {v:"comps"};
+    return {v:"list"};
+  }
+  function go(hash){ location.hash = hash; }
 
-    var groups = {};
-    (d.games || []).forEach(function(g){
-      (groups[g.competitionId] = groups[g.competitionId] || []).push(g);
+  /* ================= data ================= */
+  function fetchJSON(url){
+    return fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
     });
+  }
+  function dayUrl(off){
+    var d = apiDate(cairoDate(off));
+    return API+"games/allscores/?"+Q+"&startDate="+encodeURIComponent(d)+"&endDate="+encodeURIComponent(d);
+  }
+  function gameUrl(id){
+    return API+"game/?"+Q+"&gameId="+encodeURIComponent(id)+"&withEvents=true&withLineups=true&withStats=true&withRecentMatches=true";
+  }
+  function compsUrl(){ return API+"competitions/?"+Q; }
 
-    var list = Object.keys(groups).map(function(k){
-      var cid = +k, gs = groups[k];
-      return {cid:cid, games:gs, name:(comps[cid] && comps[cid].name) || gs[0].competitionDisplayName || "دوري",
-              rank:rankOf(cid, gs)};
-    });
+  function ok(){ S.lastOk = Date.now(); $err.classList.remove("show"); $dot.style.background="#22c55e"; setUpdated(); }
+  function fail(){ $err.classList.add("show"); $dot.style.background="#f5a524"; }
 
-    if(!state.all){
-      list = list.filter(function(x){ return x.rank < 900; });
-    }
-    list.sort(function(a,b){ return a.rank - b.rank || a.name.localeCompare(b.name, "ar"); });
-
-    // داخل كل دوري: اللايف الأول، بعده اللي لسه هيبدأ، وفي الآخر اللي خلص
-    list.forEach(function(x){
-      x.games.sort(function(a,b){
-        var pa = isLive(a) ? 0 : (isSoon(a) ? 1 : 2);
-        var pb = isLive(b) ? 0 : (isSoon(b) ? 1 : 2);
-        if(pa !== pb) return pa - pb;
-        if(pa === 1) return new Date(a.startTime) - new Date(b.startTime);
-        return new Date(b.startTime) - new Date(a.startTime);
-      });
-    });
-
-    var liveCount = 0;
-    list.forEach(function(x){ x.games.forEach(function(g){ if(isLive(g)) liveCount++; }); });
-
-    if(liveCount > 0){
-      $livebar.classList.add("show");
-      $livebar.innerHTML = '<span class="dot"></span> فيه ' + liveCount + ' ماتش لايف دلوقتي';
-    } else {
-      $livebar.classList.remove("show");
-    }
-
-    if(!list.length){
-      $app.innerHTML = '<div class="empty"><div class="big">⚽</div>مفيش ماتشات في الدوريات المهمة ' +
-        (state.off === 0 ? "النهاردة" : (state.off < 0 ? "امبارح" : "بكرة")) +
-        '<br><button id="btn-all">شوف كل الماتشات</button></div>';
-      var b = document.getElementById("btn-all");
-      if(b) b.onclick = function(){ setAll(true); };
-      return;
-    }
-
-    var html = "";
-    list.forEach(function(x){
-      var lc = 0;
-      x.games.forEach(function(g){ if(isLive(g)) lc++; });
-      html += '<section class="comp"><div class="comp-h"><span class="nm">' + esc(x.name) + '</span>' +
-              (lc ? '<span class="badge">' + lc + ' لايف</span>' : '') + '</div>';
-      x.games.forEach(function(g){ html += row(g); });
-      html += '</section>';
-    });
-    $app.innerHTML = html;
+  function setUpdated(){
+    if(!S.lastOk) return;
+    $updated.innerHTML = "آخر تحديث <b>"+hmFmt.format(new Date(S.lastOk))+"</b><br>بيتحدّث لوحده";
   }
 
-  function row(g){
-    var h = g.homeCompetitor || {}, a = g.awayCompetitor || {};
-    var hs = scoreOf(h), as = scoreOf(a);
-    var mid;
-    var soon = false;
-    if(isLive(g) || (hs !== null && as !== null)){
-      mid = '<div class="sc"><span>' + (hs === null ? "-" : hs) + '</span><span class="sep">-</span><span>' + (as === null ? "-" : as) + '</span></div>';
-    } else {
-      soon = true;
-      mid = '<div class="sc soon">' + esc(timeFmt.format(new Date(g.startTime))) + '</div>';
-    }
-    if(!soon){ mid += '<div class="st">' + esc(stateLabel(g)) + '</div>'; }
+  function loadDay(off,force){
+    if(!force && S.day[off]) return Promise.resolve(S.day[off]);
+    return fetchJSON(dayUrl(off)).then(function(j){ S.day[off]=j; ok(); return j; });
+  }
+  function loadComps(){
+    if(S.comps) return Promise.resolve(S.comps);
+    return fetchJSON(compsUrl()).then(function(j){ S.comps=j; return j; });
+  }
 
-    return '<div class="m' + (isLive(g) ? " live" : "") + '">' +
-      '<div class="team home"><img class="lg" loading="lazy" alt="" src="' + logo(h) + '" onerror="this.style.visibility=\'hidden\'"><span class="nm">' + esc(h.name || "") + '</span></div>' +
-      '<div class="mid">' + mid + '</div>' +
-      '<div class="team away"><img class="lg" loading="lazy" alt="" src="' + logo(a) + '" onerror="this.style.visibility=\'hidden\'"><span class="nm">' + esc(a.name || "") + '</span></div>' +
+  /* ================= chrome ================= */
+  function renderNav(){
+    var r = S.route;
+    if(r.v === "match"){
+      $nav.innerHTML = '<div class="nav"><button class="backbtn" id="back">‹ رجوع</button></div>';
+      document.getElementById("back").onclick = function(){ history.length>1 ? history.back() : go(""); };
+      return;
+    }
+    if(r.v === "comp"){
+      $nav.innerHTML = '<div class="nav"><button class="backbtn" id="back">‹ كل الدوريات</button></div>';
+      document.getElementById("back").onclick = function(){ go("c"); };
+      return;
+    }
+    $nav.innerHTML = '<div class="nav">'+
+      '<a href="#/" class="'+(r.v==="list"?"on":"")+'">النتايج</a>'+
+      '<a href="#c" class="'+(r.v==="comps"?"on":"")+'">الدوريات</a>'+
     '</div>';
   }
 
-  function setUpdated(){
-    if(!state.lastOk) return;
-    $updated.innerHTML = 'آخر تحديث <b>' + hmFmt.format(new Date(state.lastOk)) + '</b><br>بيتحدّث لوحده';
+  /* ================= list view ================= */
+  function listHeader(extra){
+    var h = '<div class="tabs" id="tabs">'+
+      '<button class="tab'+(S.off===-1?" on":"")+'" data-off="-1">امبارح<span class="d">'+esc(dayFmt.format(cairoDate(-1)).replace(/،/g,""))+'</span></button>'+
+      '<button class="tab'+(S.off===0?" on":"")+'" data-off="0">النهاردة<span class="d">'+esc(dayFmt.format(cairoDate(0)).replace(/،/g,""))+'</span></button>'+
+      '<button class="tab'+(S.off===1?" on":"")+'" data-off="1">بكرة<span class="d">'+esc(dayFmt.format(cairoDate(1)).replace(/،/g,""))+'</span></button>'+
+    '</div>' + (extra||"");
+    return h;
   }
-
-  function load(){
-    if(state.loading) return;
-    state.loading = true;
-    var day = apiDate(cairoDate(state.off));
-    var url = API + "&startDate=" + encodeURIComponent(day) + "&endDate=" + encodeURIComponent(day);
-
-    fetch(url, {cache:"no-store", headers:{"Accept":"application/json"}})
-      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function(j){
-        state.data = j;
-        state.lastOk = Date.now();
-        state.loading = false;
-        $err.classList.remove("show");
-        $dot.style.background = "#22c55e";
-        render();
-        setUpdated();
-      })
-      .catch(function(){
-        state.loading = false;
-        $err.classList.add("show");
-        $dot.style.background = "#f5a524";
-        if(!state.data){ $app.innerHTML = ""; }
-        setTimeout(function(){ if(document.visibilityState !== "hidden") load(); }, 12000);
-      });
-  }
-
-  function setOff(o){
-    if(state.off === o) return;
-    state.off = o;
-    state.data = null;
-    $app.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
-      t.classList.toggle("on", +t.getAttribute("data-off") === o);
+  function bindListHeader(){
+    var t = document.getElementById("tabs");
+    if(t) t.addEventListener("click",function(e){
+      var b = e.target.closest(".tab");
+      if(!b) return;
+      var o = +b.getAttribute("data-off");
+      if(o === S.off) return;
+      S.off = o;
+      render();
     });
-    load();
-  }
-  function setAll(v){
-    state.all = v;
-    document.getElementById("chip-main").classList.toggle("on", !v);
-    document.getElementById("chip-all").classList.toggle("on", v);
-    render();
+    var c1 = document.getElementById("chip-main"), c2 = document.getElementById("chip-all");
+    if(c1) c1.onclick = function(){ S.all=false; render(); };
+    if(c2) c2.onclick = function(){ S.all=true; render(); };
   }
 
-  document.getElementById("tabs").addEventListener("click", function(e){
-    var b = e.target.closest(".tab");
-    if(b) setOff(+b.getAttribute("data-off"));
-  });
-  document.getElementById("chip-main").onclick = function(){ setAll(false); };
-  document.getElementById("chip-all").onclick = function(){ setAll(true); };
+  function groupsFor(payload, onlyCompId){
+    var comps = {};
+    (payload.competitions||[]).forEach(function(c){ comps[c.id]=c; });
+    var groups = {};
+    (payload.games||[]).forEach(function(g){
+      if(onlyCompId && g.competitionId !== onlyCompId) return;
+      (groups[g.competitionId] = groups[g.competitionId]||[]).push(g);
+    });
+    var list = Object.keys(groups).map(function(k){
+      var cid = +k, gs = groups[k];
+      return {cid:cid, games:gs, name:(comps[cid]&&comps[cid].name)||gs[0].competitionDisplayName||"دوري", rank:rankOf(cid,gs)};
+    });
+    list.sort(function(a,b){ return a.rank-b.rank || a.name.localeCompare(b.name,"ar"); });
+    list.forEach(function(x){
+      x.games.sort(function(a,b){
+        var pa = isLive(a)?0:(isSoon(a)?1:2), pb = isLive(b)?0:(isSoon(b)?1:2);
+        if(pa!==pb) return pa-pb;
+        if(pa===1) return new Date(a.startTime)-new Date(b.startTime);
+        return new Date(b.startTime)-new Date(a.startTime);
+      });
+    });
+    return list;
+  }
 
-  // تواريخ التابات
-  [-1,0,1].forEach(function(o){
-    var el = document.querySelector('[data-d="' + o + '"]');
-    if(el) el.textContent = dayFmt.format(cairoDate(o)).replace(/،/g, "");
-  });
+  function rowHTML(g){
+    var h = g.homeCompetitor||{}, a = g.awayCompetitor||{};
+    var hs = scoreOf(h), as = scoreOf(a), soon=false, mid;
+    if(isLive(g) || (hs!==null && as!==null)){
+      mid = '<div class="sc"><span>'+(hs===null?"-":hs)+'</span><span class="sep">-</span><span>'+(as===null?"-":as)+'</span></div>';
+    } else {
+      soon = true;
+      mid = '<div class="sc soon">'+esc(timeFmt.format(new Date(g.startTime)))+'</div>';
+    }
+    if(!soon) mid += '<div class="st">'+esc(stateLabel(g))+'</div>';
+    return '<div class="m'+(isLive(g)?" live":"")+'" data-g="'+g.id+'">'+
+      '<div class="team home"><img class="lg" loading="lazy" alt="" src="'+logo(h)+'" onerror="this.style.visibility=\'hidden\'"><span class="nm">'+esc(h.name||"")+'</span></div>'+
+      '<div class="mid">'+mid+'</div>'+
+      '<div class="team away"><img class="lg" loading="lazy" alt="" src="'+logo(a)+'" onerror="this.style.visibility=\'hidden\'"><span class="nm">'+esc(a.name||"")+'</span></div>'+
+    '</div>';
+  }
 
-  // تحديث تلقائي كل 30 ثانية + عند الرجوع للصفحة
-  state.timer = setInterval(function(){
+  function bindRows(){
+    $app.addEventListener("click",function(e){
+      var r = e.target.closest(".m");
+      if(r && r.getAttribute("data-g")) go("m/"+r.getAttribute("data-g"));
+      var cr = e.target.closest(".crow");
+      if(cr && cr.getAttribute("data-c")) go("c/"+cr.getAttribute("data-c"));
+    });
+  }
+
+  function renderList(){
+    renderNav();
+    var cached = S.day[S.off];
+    if(!cached){
+      $app.innerHTML = listHeader('<div class="filters"><button class="chip on" id="chip-main">الدوريات المهمة</button><button class="chip" id="chip-all">كل الماتشات</button></div>')+
+        '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+      bindListHeader();
+    }
+    loadDay(S.off).then(function(payload){
+      if(S.route.v !== "list") return;
+      var list = groupsFor(payload);
+      if(!S.all) list = list.filter(function(x){ return x.rank<900; });
+      var liveCount = 0;
+      list.forEach(function(x){ x.games.forEach(function(g){ if(isLive(g)) liveCount++; }); });
+
+      var html = listHeader('<div class="filters">'+
+        '<button class="chip'+(S.all?"":" on")+'" id="chip-main">الدوريات المهمة</button>'+
+        '<button class="chip'+(S.all?" on":"")+'" id="chip-all">كل الماتشات</button></div>')+
+        '<div class="livebar'+(liveCount?" show":"")+'">'+(liveCount?'<span class="dot"></span> فيه '+liveCount+' ماتش لايف دلوقتي':"")+'</div>';
+
+      if(!list.length){
+        html += '<div class="empty"><div class="big">⚽</div>مفيش ماتشات في الدوريات المهمة '+
+          (S.off===0?"النهاردة":(S.off<0?"امبارح":"بكرة"))+
+          '<br><button id="go-all">شوف كل الماتشات</button><br><button id="go-comps" style="margin-top:8px">اتفرج على كل الدوريات</button></div>';
+      } else {
+        list.forEach(function(x){
+          var lc=0; x.games.forEach(function(g){ if(isLive(g)) lc++; });
+          html += '<section class="comp"><div class="comp-h"><span class="nm">'+esc(x.name)+'</span>'+
+                  (lc?'<span class="badge">'+lc+' لايف</span>':'')+'</div>';
+          x.games.forEach(function(g){ html += rowHTML(g); });
+          html += '</section>';
+        });
+      }
+      $app.innerHTML = html;
+      bindListHeader();
+      var ga = document.getElementById("go-all"); if(ga) ga.onclick=function(){ S.all=true; render(); };
+      var gc = document.getElementById("go-comps"); if(gc) gc.onclick=function(){ go("c"); };
+    }).catch(fail);
+  }
+
+  /* ================= competitions browser ================= */
+  function renderComps(){
+    renderNav();
+    if(!S.comps){
+      $app.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    }
+    loadComps().then(function(j){
+      if(S.route.v !== "comps") return;
+      var countries = {};
+      (j.countries||[]).forEach(function(c){ countries[c.id]=c; });
+      var byCountry = {};
+      (j.competitions||[]).forEach(function(c){
+        if(c.sportId && c.sportId !== 1) return;
+        var cid = c.countryId || 0;
+        (byCountry[cid] = byCountry[cid]||[]).push(c);
+      });
+      var keys = Object.keys(byCountry).map(Number);
+      keys.sort(function(a,b){
+        var ca = countries[a]||{}, cb = countries[b]||{};
+        if(a===131) return -1;
+        if(b===131) return 1;
+        var ta = (ca.totalGames||0), tb = (cb.totalGames||0);
+        if(ta!==tb) return tb-ta;
+        return (ca.name||"").localeCompare(cb.name||"","ar");
+      });
+
+      var html = '<div class="search"><input id="cq" placeholder="دوّر على دوري أو بلد…" autocomplete="off"></div><div id="clist">';
+      keys.forEach(function(cid){
+        var cn = (countries[cid]&&countries[cid].name) || "دول تانية";
+        var comps = byCountry[cid].slice().sort(function(a,b){
+          var la = a.liveGames||0, lb = b.liveGames||0;
+          if(la!==lb) return lb-la;
+          var ta = a.totalGames||0, tb = b.totalGames||0;
+          if(ta!==tb) return tb-ta;
+          return (a.name||"").localeCompare(b.name||"","ar");
+        });
+        html += '<div class="country" data-cn="'+esc(cn)+'"><h4>'+esc(cn)+'</h4>';
+        comps.forEach(function(c){
+          var t = c.totalGames||0, l = c.liveGames||0;
+          html += '<div class="crow" data-c="'+c.id+'">'+
+            '<span class="nm">'+esc(c.name)+'</span>'+
+            (l ? '<span class="cnt live">'+l+' لايف</span>' : (t ? '<span class="cnt">'+t+' ماتش</span>' : ''))+
+            '<span class="arw">›</span></div>';
+        });
+        html += '</div>';
+      });
+      html += '</div>';
+      $app.innerHTML = html;
+
+      var q = document.getElementById("cq");
+      q.addEventListener("input",function(){
+        var v = q.value.trim();
+        Array.prototype.forEach.call(document.querySelectorAll("#clist .crow"),function(r){
+          var okr = !v || r.textContent.indexOf(v)>-1;
+          r.style.display = okr ? "" : "none";
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("#clist .country"),function(c){
+          var any = Array.prototype.some.call(c.querySelectorAll(".crow"),function(r){ return r.style.display!=="none"; });
+          c.style.display = any ? "" : "none";
+        });
+      });
+    }).catch(fail);
+  }
+
+  function renderComp(){
+    renderNav();
+    var cid = +S.route.id;
+    var name = "الدوري";
+    if(S.comps){
+      (S.comps.competitions||[]).forEach(function(c){ if(c.id===cid) name=c.name; });
+    }
+    var head = '<div class="comp-h" style="border-radius:14px;margin-bottom:10px;background:var(--card2);border:1px solid var(--line)">'+
+      '<span class="nm" style="font-size:14px">'+esc(name)+'</span></div>';
+    loadDay(S.off).then(function(payload){
+      if(S.route.v !== "comp") return;
+      var list = groupsFor(payload, cid);
+      var html = head + listHeader("");
+      if(!list.length){
+        html += '<div class="empty"><div class="big">📅</div>مفيش ماتشات في الدوري ده '+
+          (S.off===0?"النهاردة":(S.off<0?"امبارح":"بكرة"))+'<br><button id="go-comps">رجوع لكل الدوريات</button></div>';
+      } else {
+        list.forEach(function(x){
+          var lc=0; x.games.forEach(function(g){ if(isLive(g)) lc++; });
+          html += '<section class="comp"><div class="comp-h"><span class="nm">'+esc(x.name)+'</span>'+(lc?'<span class="badge">'+lc+' لايف</span>':'')+'</div>';
+          x.games.forEach(function(g){ html += rowHTML(g); });
+          html += '</section>';
+        });
+      }
+      $app.innerHTML = html;
+      bindListHeader();
+      var gc = document.getElementById("go-comps"); if(gc) gc.onclick=function(){ go("c"); };
+    }).catch(fail);
+  }
+
+  /* ================= match view ================= */
+  var EV_ICON = {
+    "هدف":"⚽","هدف عكسي":"⚽","ركلة جزاء":"⚽","بطاقة صفراء":"🟨","بطاقة حمراء":"🟥",
+    "Substitution":"🔁","تبديل":"🔁","إصابة":"➕","ركلة جزاء ضائعة":"❌","هدف ملغي":"🚫"
+  };
+  var EV_NAME = {"Substitution":"تبديل","Yellow Card":"بطاقة صفراء","Red Card":"بطاقة حمراء","Goal":"هدف","Penalty":"ركلة جزاء","Own Goal":"هدف عكسي"};
+  function evName(n){ return EV_NAME[n] || n || "حدث"; }
+  function evIcon(name){
+    if(EV_ICON[name]) return EV_ICON[name];
+    if(name && name.indexOf("هدف")>-1) return "⚽";
+    if(name && name.indexOf("صفراء")>-1) return "🟨";
+    if(name && name.indexOf("حمراء")>-1) return "🟥";
+    if(name && (name.indexOf("Substitution")>-1 || name.indexOf("تبديل")>-1)) return "🔁";
+    return "•";
+  }
+
+  function renderMatch(){
+    renderNav();
+    var id = S.route.id;
+    if(!S.game || String(S.game.id) !== String(id)){
+      $app.innerHTML = '<div class="skel" style="height:150px"></div><div class="skel" style="height:90px"></div><div class="skel" style="height:120px"></div>';
+    }
+    fetchJSON(gameUrl(id)).then(function(j){
+      if(S.route.v !== "match" || String(S.route.id) !== String(id)) return;
+      S.game = j.game;
+      S.painted = false;
+      ok();
+      paintMatch(j);
+    }).catch(function(){ fail(); });
+  }
+
+  function paintMatch(j){
+    var g = j.game || {};
+    var comp = (j.competitions && j.competitions[0]) || {};
+    var h = g.homeCompetitor||{}, a = g.awayCompetitor||{};
+    var hs = scoreOf(h), as = scoreOf(a);
+    var members = {};
+    (g.members||[]).forEach(function(m){ members[m.id] = m; });
+
+    var compLine = esc(comp.name || g.competitionDisplayName || "");
+    if(g.roundName) compLine += ' <span>· '+esc(g.roundName)+'</span>';
+
+    var statusTxt = isLive(g) ? liveLabel(g) : (g.statusText||"");
+    var meta = [];
+    meta.push('🕒 '+esc(timeFmt.format(new Date(g.startTime)))+' · '+esc(dayFmt.format(new Date(g.startTime)).replace(/،/g,"")));
+    if(g.venue && g.venue.name){
+      var cap = g.venue.capacity ? (new Intl.NumberFormat("ar-EG-u-nu-latn").format(g.venue.capacity)) : "";
+      meta.push('🏟 '+esc(g.venue.name)+(cap?(' · '+cap+' متفرج'):''));
+    }
+    if(g.officials && g.officials.length){ meta.push('👤 الحكم: '+esc(g.officials[0].name)); }
+    if(g.stageName && g.stageName !== "Regular Season"){ meta.push(esc(g.stageName)); }
+
+    var html = '<div class="hero">'+
+      '<div class="comp-line">'+compLine+'</div>'+
+      '<div class="sh">'+
+        '<div class="sh-team"><img alt="" src="'+logo(h,92)+'" onerror="this.style.visibility=\'hidden\'"><div class="nm">'+esc(h.name||"")+'</div></div>'+
+        '<div class="sh-mid">'+
+          '<div class="sh-score">'+((hs===null||as===null)?'–':(hs+' - '+as))+'</div>'+
+          '<div class="sh-status'+(isLive(g)?" live":"")+'">'+esc(statusTxt)+'</div>'+
+        '</div>'+
+        '<div class="sh-team"><img alt="" src="'+logo(a,92)+'" onerror="this.style.visibility=\'hidden\'"><div class="nm">'+esc(a.name||"")+'</div></div>'+
+      '</div>'+
+      '<div class="meta">'+meta.map(function(m){ return '<span>'+m+'</span>'; }).join("")+'</div>'+
+    '</div>';
+
+    // نتيجة الأشواط
+    var halves = (g.stages||[]).filter(function(s){
+      return s.homeCompetitorScore !== undefined && s.homeCompetitorScore >= 0 && (s.name||"").indexOf("الحالي") === -1;
+    });
+    if(halves.length){
+      html += '<div class="card"><h3><span class="ico">⏱</span>نتيجة الأشواط</h3><div class="halves">';
+      halves.slice(0,3).forEach(function(s){
+        var hn = (s.name||"").indexOf("نهاية") > -1 ? "النتيجة" : (s.name||"");
+        if(hn === "شوط") hn = "الشوط الأول";
+        html += '<div class="half"><div class="t">'+esc(hn)+'</div><div class="v">'+s.homeCompetitorScore+' - '+s.awayCompetitorScore+'</div></div>';
+      });
+      html += '</div></div>';
+    }
+
+    // الأحداث
+    var evs = (g.events||[]).slice().sort(function(x,y){ return (x.order||0)-(y.order||0); });
+    html += '<div class="card"><h3><span class="ico">⚡</span>الأهداف والبطاقات</h3><div class="body">';
+    if(!evs.length){
+      html += '<div class="note">'+(isSoon(g)
+        ? "الماتش لسه ما بدأش، فمفيش أحداث لحد دلوقتي."
+        : "المصدر مش بيوفّر أحداث (أهداف/بطاقات) للماتش ده.")+'</div>';
+    } else {
+      evs.forEach(function(e){
+        var et = (e.eventType&&e.eventType.name)||"";
+        var p = members[e.playerId];
+        var teamName = (String(e.competitorId) === String(h.id)) ? (h.name||"") : (a.name||"");
+        html += '<div class="ev'+(et.indexOf("هدف")>-1?" goal":"")+'">'+
+          '<div class="min">'+esc(e.gameTimeDisplay||"")+'</div>'+
+          '<div class="ic">'+evIcon(et)+'</div>'+
+          '<div class="who">'+esc(p?p.name:evName(et))+(et&&p?' <small>'+esc(evName(et))+'</small>':'')+'</div>'+
+          '<div class="side">'+esc(teamName)+'</div>'+
+        '</div>';
+      });
+    }
+    html += '</div></div>';
+
+    // التشكيل
+    var luH = h.lineups||{}, luA = a.lineups||{};
+    var hasLU = (luH.members&&luH.members.length) || (luA.members&&luA.members.length);
+    html += '<div class="card"><h3><span class="ico">👕</span>التشكيل</h3>';
+    if(!hasLU){
+      html += '<div class="note">التشكيل مش متاح من المصدر للماتش ده'+(isSoon(g)?" (بيظهر عادةً قبل الماتش بنحو ساعة).":".")+'</div></div>';
+    } else {
+      html += '<div class="lineups">'+luCol(h,luH,members)+luCol(a,luA,members)+'</div></div>';
+    }
+
+    // الإحصائيات
+    html += '<div class="card"><h3><span class="ico">📊</span>الإحصائيات</h3><div class="note">'+
+      'المصدر مش بيوفّر إحصائيات الماتش (استحواذ، تسديدات…) على الويب.'+
+      ' اللي متاح: النتيجة، دقيقة اللايف، نتيجة الأشواط، الأهداف والبطاقات والتبديلات، والتشكيل.'+
+      '</div></div>';
+
+    $app.innerHTML = html;
+    if(!S.painted){ S.painted = true; window.scrollTo(0,0); }
+  }
+
+  function luCol(team, lu, members){
+    var list = (lu.members||[]).slice();
+    if(!list.length) return '<div class="lu"><div class="t">'+esc(team.name||"")+'</div><div class="note" style="padding:0">مفيش تشكيل</div></div>';
+    var start = list.filter(function(m){ return m.statusText === "Starting"; });
+    var subs  = list.filter(function(m){ return m.statusText === "Substitute"; });
+    function li(m){
+      var mem = members[m.id]||{};
+      var pos = (m.position && m.position.name) || "";
+      return '<li><span class="n">'+(mem.jerseyNumber!=null?mem.jerseyNumber:"")+'</span><span>'+esc(mem.name||"")+'</span><span class="p">'+esc(pos)+'</span></li>';
+    }
+    var out = '<div class="lu"><div class="t"><img alt="" src="'+logo(team,40)+'" onerror="this.style.visibility=\'hidden\'">'+esc(team.name||"")+'</div>';
+    if(lu.formation) out += '<div class="f">'+esc(lu.formation)+'</div>';
+    out += '<ul>'+start.map(li).join("")+'</ul>';
+    if(subs.length) out += '<div class="sub-t">البدلاء</div><ul>'+subs.map(li).join("")+'</ul>';
+    return out + '</div>';
+  }
+
+  /* ================= render dispatcher ================= */
+  function render(){
+    var r = parseHash();
+    S.route = r;
+    if(r.v === "list") renderList();
+    else if(r.v === "comps") renderComps();
+    else if(r.v === "comp") renderComp();
+    else renderMatch();
+  }
+
+  window.addEventListener("hashchange",function(){ S.game=null; render(); });
+  bindRows();
+
+  // تحديث تلقائي كل 30 ثانية للعرض الحالي
+  S.timer = setInterval(function(){
     if(document.visibilityState === "hidden") return;
-    load();
-  }, 30000);
-  document.addEventListener("visibilitychange", function(){
-    if(document.visibilityState === "visible" && Date.now() - state.lastOk > 20000) load();
+    var r = S.route;
+    if(r.v === "list"){
+      loadDay(S.off,true).then(function(){ if(S.route.v==="list") renderList(); }).catch(fail);
+    } else if(r.v === "comp"){
+      loadDay(S.off,true).then(function(){ if(S.route.v==="comp") renderComp(); }).catch(fail);
+    } else if(r.v === "match"){
+      fetchJSON(gameUrl(r.id)).then(function(j){
+        if(S.route.v!=="match") return;
+        S.game=j.game; ok(); paintMatch(j);
+      }).catch(fail);
+    }
+  },30000);
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState === "visible" && Date.now()-S.lastOk > 20000) render();
   });
 
-  load();
+  render();
 })();
 </script>
 
@@ -417,7 +764,7 @@
 (function(){
   var intro = document.getElementById("intro");
   if(!intro) return;
-  var h1 = document.querySelector("header h1");
+  var h1 = document.getElementById("brand");
   var title = document.getElementById("ititle");
   var pos  = intro.querySelector(".ipos");
   var ball = intro.querySelector(".iball");
@@ -431,7 +778,6 @@
   var NAME = "الكوره مع حامد ف الملعب";
   var words = NAME.split(" ");
 
-  // ?slow=N يبطّئ الأنيميشن (للمعاينة بس، من غير ما يأثر على الزائر العادي)
   var SLOW = 1;
   try {
     var mm = location.search.match(/[?&]slow=([0-9.]+)/);
