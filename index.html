@@ -205,9 +205,10 @@
     return d;
   }
   function apiDate(d){
+    // المصدر بيستقبل التاريخ بصيغة يوم/شهر/سنة
     var m = ("0" + (d.getUTCMonth()+1)).slice(-2);
     var day = ("0" + d.getUTCDate()).slice(-2);
-    return m + "/" + day + "/" + d.getUTCFullYear();
+    return day + "/" + m + "/" + d.getUTCFullYear();
   }
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
