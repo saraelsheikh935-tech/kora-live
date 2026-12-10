@@ -437,6 +437,15 @@
   var NAME = "الكوره مع حامد ف الملعب";
   var words = NAME.split(" ");
 
+  // ?slow=N يبطّئ الأنيميشن (للمعاينة بس، من غير ما يأثر على الزائر العادي)
+  var SLOW = 1;
+  try {
+    var mm = location.search.match(/[?&]slow=([0-9.]+)/);
+    if(mm){ SLOW = Math.min(6, Math.max(1, parseFloat(mm[1]) || 1)); }
+  } catch(e){}
+  function T(ms){ return ms * SLOW; }
+  function DUR(s){ return s * SLOW; }
+
   function textRect(el){
     var tn = null, i;
     for(i=0;i<el.childNodes.length;i++){
@@ -477,25 +486,29 @@
       w.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(.28)";
     }
 
+    ball.style.animationDuration = DUR(0.38) + "s";
     ball.className = "iball roll";
 
-    setTimeout(function(){ ball.className = "iball bounce"; }, 380);
+    setTimeout(function(){
+      ball.style.animationDuration = DUR(0.26) + "s";
+      ball.className = "iball bounce";
+    }, T(380));
 
     setTimeout(function(){
       for(var k=0;k<spans.length;k++){
         (function(sp, idx){
           setTimeout(function(){
-            sp.style.transition = "transform .32s cubic-bezier(.2,.8,.25,1.06), opacity .2s linear";
+            sp.style.transition = "transform " + DUR(0.32) + "s cubic-bezier(.2,.8,.25,1.06), opacity " + DUR(0.2) + "s linear";
             sp.style.transform = "translate3d(0,0,0) scale(1)";
             sp.style.opacity = "1";
-          }, idx * 40);
+          }, T(idx * 40));
         })(spans[k], k);
       }
       ball.className = "iball gone";
-    }, 560);
+    }, T(560));
 
-    setTimeout(function(){ intro.classList.add("fade"); }, 1060);
-    setTimeout(reveal, 1230);
+    setTimeout(function(){ intro.classList.add("fade"); }, T(1060));
+    setTimeout(reveal, T(1230));
   }catch(e){
     reveal();
   }
