@@ -126,16 +126,9 @@
   /* ===== intro: ball rolls in, the name comes out of it ===== */
   #intro{position:fixed;inset:0;pointer-events:none;z-index:60;contain:layout style}
   #intro .ipos{position:absolute;left:0;top:0;width:34px;height:34px;will-change:transform}
-  #intro .iball{width:34px;height:34px;border-radius:50%;
-    background:
-      radial-gradient(circle at 50% 50%, #0a0e13 0 21%, transparent 22%),
-      radial-gradient(circle at 50% 6%, #0a0e13 0 12%, transparent 13%),
-      radial-gradient(circle at 6% 50%, #0a0e13 0 12%, transparent 13%),
-      radial-gradient(circle at 94% 50%, #0a0e13 0 12%, transparent 13%),
-      radial-gradient(circle at 50% 94%, #0a0e13 0 12%, transparent 13%),
-      radial-gradient(circle at 50% 50%, #ffffff 0 100%);
-    box-shadow:inset -5px -6px 10px rgba(0,0,0,.35), 0 5px 12px rgba(0,0,0,.45);
-    will-change:transform,opacity}
+  #intro .iball{width:34px;height:34px;will-change:transform,opacity;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+  #intro .iball svg{display:block;width:100%;height:100%}
   #intro .iball.roll{animation:ibRoll .38s cubic-bezier(.25,.85,.3,1) forwards}
   #intro .iball.bounce{animation:ibBounce .26s ease-out 2}
   #intro .iball.gone{transition:transform .22s ease-in,opacity .22s ease-in;transform:scale(.1);opacity:0}
@@ -157,7 +150,7 @@
 </head>
 <body>
 
-<div id="intro" aria-hidden="true"><div class="ipos"><div class="iball"></div></div><div class="ititle" id="ititle"></div></div>
+<div id="intro" aria-hidden="true"><div class="ipos"><div class="iball"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><clipPath id="ibclip"><circle cx="20" cy="20" r="18.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="#ffffff"/><g clip-path="url(#ibclip)" fill="#0b0f14"><polygon points="13.4,20.0 18.0,13.7 25.3,16.1 25.3,23.9 18.0,26.3"/><polygon points="24.1,6.9 27.9,1.8 33.9,3.7 33.9,10.1 27.9,12.0"/><polygon points="33.7,19.9 39.8,21.8 39.8,28.2 33.7,30.1 30.0,25.0"/><polygon points="24.4,33.0 24.4,39.4 18.3,41.3 14.6,36.2 18.3,31.1"/><polygon points="9.0,28.2 2.9,30.1 -0.8,25.0 2.9,19.9 9.0,21.8"/><polygon points="8.8,12.0 5.1,6.9 8.8,1.8 14.8,3.7 14.8,10.1"/></g><circle cx="20" cy="20" r="18.4" fill="none" stroke="#0b0f14" stroke-width="1.7"/></svg></div></div><div class="ititle" id="ititle"></div></div>
 <header>
   <div class="head-top">
     <h1><span class="dot" id="dot"></span>الكوره مع حامد ف الملعب</h1>
