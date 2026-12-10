@@ -122,10 +122,42 @@
     background-size:200% 100%;animation:sh 1.2s infinite}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
   footer{padding:18px 16px 8px;text-align:center;color:var(--tx3);font-size:11px;line-height:1.6}
+
+  /* ===== intro: ball rolls in, the name comes out of it ===== */
+  #intro{position:fixed;inset:0;pointer-events:none;z-index:60;contain:layout style}
+  #intro .ipos{position:absolute;left:0;top:0;width:34px;height:34px;will-change:transform}
+  #intro .iball{width:34px;height:34px;border-radius:50%;
+    background:
+      radial-gradient(circle at 50% 50%, #0a0e13 0 21%, transparent 22%),
+      radial-gradient(circle at 50% 6%, #0a0e13 0 12%, transparent 13%),
+      radial-gradient(circle at 6% 50%, #0a0e13 0 12%, transparent 13%),
+      radial-gradient(circle at 94% 50%, #0a0e13 0 12%, transparent 13%),
+      radial-gradient(circle at 50% 94%, #0a0e13 0 12%, transparent 13%),
+      radial-gradient(circle at 50% 50%, #ffffff 0 100%);
+    box-shadow:inset -5px -6px 10px rgba(0,0,0,.35), 0 5px 12px rgba(0,0,0,.45);
+    will-change:transform,opacity}
+  #intro .iball.roll{animation:ibRoll .38s cubic-bezier(.25,.85,.3,1) forwards}
+  #intro .iball.bounce{animation:ibBounce .26s ease-out 2}
+  #intro .iball.gone{transition:transform .22s ease-in,opacity .22s ease-in;transform:scale(.1);opacity:0}
+  @keyframes ibRoll{
+    from{transform:translate3d(70vw,-4px,0) rotate(-540deg)}
+    to{transform:translate3d(0,0,0) rotate(0deg)}
+  }
+  @keyframes ibBounce{
+    0%{transform:translateY(0) scale(1,1)}
+    40%{transform:translateY(-9px) scale(.96,1.05)}
+    100%{transform:translateY(0) scale(1.06,.94)}
+  }
+  #intro .ititle{position:absolute;display:flex;direction:rtl;align-items:center;
+    gap:.3em;white-space:nowrap;color:#fff;font-weight:800;pointer-events:none}
+  #intro .ititle .w{display:inline-block;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
+  #intro.fade{transition:opacity .16s linear;opacity:0}
+
 </style>
 </head>
 <body>
 
+<div id="intro" aria-hidden="true"><div class="ipos"><div class="iball"></div></div><div class="ititle" id="ititle"></div></div>
 <header>
   <div class="head-top">
     <h1><span class="dot" id="dot"></span>الكوره مع حامد ف الملعب</h1>
@@ -384,6 +416,89 @@
   });
 
   load();
+})();
+</script>
+
+<script>
+(function(){
+  var intro = document.getElementById("intro");
+  if(!intro) return;
+  var h1 = document.querySelector("header h1");
+  var title = document.getElementById("ititle");
+  var pos  = intro.querySelector(".ipos");
+  var ball = intro.querySelector(".iball");
+
+  function reveal(){ if(h1) h1.style.visibility = "visible"; if(intro && intro.parentNode) intro.parentNode.removeChild(intro); }
+
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+  if(!h1 || reduce || document.visibilityState === "hidden"){ reveal(); return; }
+
+  var NAME = "الكوره مع حامد ف الملعب";
+  var words = NAME.split(" ");
+
+  function textRect(el){
+    var tn = null, i;
+    for(i=0;i<el.childNodes.length;i++){
+      if(el.childNodes[i].nodeType === 3 && el.childNodes[i].textContent.trim()){ tn = el.childNodes[i]; break; }
+    }
+    if(!tn) return el.getBoundingClientRect();
+    var r = document.createRange();
+    r.selectNodeContents(tn);
+    return r.getBoundingClientRect();
+  }
+
+  try{
+    h1.style.visibility = "hidden";
+    var cs = getComputedStyle(h1);
+    title.style.fontFamily = cs.fontFamily;
+    title.style.fontWeight = cs.fontWeight;
+    title.style.fontSize = cs.fontSize;
+    title.style.letterSpacing = cs.letterSpacing;
+
+    var rect = textRect(h1);
+    var vw = document.documentElement.clientWidth;
+    title.style.right = Math.max(0, vw - rect.right) + "px";
+    title.style.top = rect.top + "px";
+    title.style.height = rect.height + "px";
+    title.innerHTML = words.map(function(w){ return '<span class="w">' + w + '</span>'; }).join("");
+
+    var spans = title.querySelectorAll(".w");
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    pos.style.transform = "translate3d(" + (cx - 17) + "px," + (cy - 17) + "px,0)";
+
+    var i, w, r, dx, dy;
+    for(i=0;i<spans.length;i++){
+      w = spans[i];
+      r = w.getBoundingClientRect();
+      dx = cx - (r.left + r.width/2);
+      dy = cy - (r.top + r.height/2);
+      w.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(.28)";
+    }
+
+    ball.className = "iball roll";
+
+    setTimeout(function(){ ball.className = "iball bounce"; }, 380);
+
+    setTimeout(function(){
+      for(var k=0;k<spans.length;k++){
+        (function(sp, idx){
+          setTimeout(function(){
+            sp.style.transition = "transform .32s cubic-bezier(.2,.8,.25,1.06), opacity .2s linear";
+            sp.style.transform = "translate3d(0,0,0) scale(1)";
+            sp.style.opacity = "1";
+          }, idx * 40);
+        })(spans[k], k);
+      }
+      ball.className = "iball gone";
+    }, 560);
+
+    setTimeout(function(){ intro.classList.add("fade"); }, 1060);
+    setTimeout(reveal, 1230);
+  }catch(e){
+    reveal();
+  }
 })();
 </script>
 </body>
