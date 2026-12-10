@@ -58,8 +58,8 @@
       radial-gradient(26% 90% at 78% 0%, rgba(255,255,255,.10), transparent 75%),
       radial-gradient(52% 100% at 50% 0%, rgba(255,255,255,.07), transparent 74%);
   }
-  #bgart{position:fixed;left:0;right:0;bottom:0;height:76vh;z-index:0;pointer-events:none;overflow:hidden}
-  #bgart svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+  #bgart{position:fixed;left:0;bottom:0;width:min(430px,88vw);z-index:0;pointer-events:none}
+  #bgart svg{display:block;width:100%;height:auto;opacity:.9}
   #head-nav:empty{display:none}
   .more{display:flex;gap:8px;padding:8px 2px 6px;flex-wrap:wrap}
   .more button{flex:1 1 140px;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);
@@ -233,15 +233,16 @@
 
 <div id="bgart" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" focusable="false">
 <defs>
-<radialGradient id="bgGlow" cx="50%" cy="92%" r="64%"><stop offset="0" stop-color="#22c55e" stop-opacity=".20"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+<radialGradient id="bgGlow" cx="50%" cy="92%" r="64%"><stop offset="0" stop-color="#22c55e" stop-opacity=".13"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
 <linearGradient id="bgFig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243445"/><stop offset="1" stop-color="#111a24"/></linearGradient>
 </defs>
 <rect width="400" height="320" fill="url(#bgGlow)"/>
-<g fill="none" stroke="rgba(255,255,255,.075)" stroke-width="1.1">
+<g fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1.1">
 <path d="M200 34 V320"/><path d="M92 34 L-34 320"/><path d="M308 34 L434 320"/>
 <path d="M10 92 H390"/><ellipse cx="200" cy="148" rx="78" ry="20"/>
 <path d="M-12 238 H412"/><path d="M114 238 L86 320"/><path d="M286 238 L314 320"/>
 </g>
+<ellipse cx="150" cy="210" rx="120" ry="96" fill="#22c55e" opacity=".05"/>
 <ellipse cx="150" cy="264" rx="66" ry="10" fill="#000" opacity=".38"/>
 <g>
 <circle cx="150" cy="70" r="18" fill="url(#bgFig)" stroke="#22c55e" stroke-width="1.4" stroke-opacity=".45"/>
