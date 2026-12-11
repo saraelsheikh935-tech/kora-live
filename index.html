@@ -12,7 +12,7 @@
 <style>
   :root{
     --bg:#08090b;
-    --surface:#101114;
+    --surface:#111216;
     --hair:rgba(255,255,255,.06);
     --tx:#f2f3f5;
     --tx-2:#a2a7ae;
@@ -68,7 +68,8 @@
   /* ===== list ===== */
   main{padding:0 15px;position:relative;z-index:1}
   .comp{margin:0 0 22px}
-  .comp-h{display:flex;align-items:center;gap:8px;padding:0 2px 9px}
+  .comp-h{display:flex;align-items:center;gap:7px;padding:0 2px 9px}
+  .comp-h .clg{width:18px;height:18px;object-fit:contain;flex:0 0 18px;opacity:.95}
   .comp-h .nm{font-size:12px;font-weight:700;color:#b6bbc3;letter-spacing:.1px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .badge{margin-inline-start:auto;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
@@ -201,7 +202,6 @@
   var Q   = "appTypeId=5&langId=27&timezoneName=Africa%2FCairo&userCountryId=63&sports=1";
 
   var PRIORITY = [552, 7, 11, 17, 25, 35];
-  var EGYPT_POS = 2.5;
 
   var S = {
     off: 0,
@@ -245,6 +245,12 @@
     var w = size || 44;
     return "https://imagecache.365scores.com/image/upload/f_png,w_"+w+",h_"+w+",c_limit,q_auto:eco,dpr_2/"+v+"Competitors/"+c.id;
   }
+  function compLogo(c,w){
+    if(!c || !c.id) return "";
+    var v = c.imageVersion ? ("v"+c.imageVersion+"/") : "";
+    var px = w || 40;
+    return "https://imagecache.365scores.com/image/upload/f_png,w_"+px+",h_"+px+",c_limit,q_auto:eco,dpr_2/"+v+"Competitions/"+c.id;
+  }
   function scoreOf(c){
     if(!c) return null;
     var s = c.score;
@@ -267,15 +273,9 @@
     if(t.indexOf("ركلات الترجيح")>-1) return "ركلات ترجيح";
     return t;
   }
-  function rankOf(cid,games){
-    var i = PRIORITY.indexOf(cid), r = i<0 ? 1000 : i;
-    for(var k=0;k<games.length;k++){
-      var g = games[k];
-      var hn = (g.homeCompetitor&&g.homeCompetitor.name)||"";
-      var an = (g.awayCompetitor&&g.awayCompetitor.name)||"";
-      if(hn.indexOf("مصر")===0 || an.indexOf("مصر")===0) r = Math.min(r, EGYPT_POS);
-    }
-    return r;
+  function rankOf(cid){
+    var i = PRIORITY.indexOf(cid);
+    return i < 0 ? 1000 : i;
   }
 
   /* ================= router ================= */
@@ -355,7 +355,8 @@
     });
     var list = Object.keys(groups).map(function(k){
       var cid = +k, gs = groups[k];
-      return {cid:cid, games:gs, name:(comps[cid]&&comps[cid].name)||gs[0].competitionDisplayName||"دوري", rank:rankOf(cid,gs)};
+      return {cid:cid, games:gs, comp:comps[cid]||null,
+              name:(comps[cid]&&comps[cid].name)||gs[0].competitionDisplayName||"دوري", rank:rankOf(cid)};
     });
     list.sort(function(a,b){ return a.rank-b.rank || a.name.localeCompare(b.name,"ar"); });
     list.forEach(function(x){
@@ -418,7 +419,9 @@
       } else {
         list.forEach(function(x){
           var lc=0; x.games.forEach(function(g){ if(isLive(g)) lc++; });
-          html += '<section class="comp"><div class="comp-h"><span class="nm">'+esc(x.name)+'</span>'+
+          html += '<section class="comp"><div class="comp-h">'+
+                  (x.comp?'<img class="clg" loading="lazy" alt="" src="'+compLogo(x.comp)+'" onerror="this.style.display=\'none\'">':'')+
+                  '<span class="nm">'+esc(x.name)+'</span>'+
                   (lc?'<span class="badge">'+lc+' \u0644\u0627\u064a\u0641</span>':'')+'</div><div class="rows">';
           x.games.forEach(function(g){ html += rowHTML(g); });
           html += '</div></section>';
