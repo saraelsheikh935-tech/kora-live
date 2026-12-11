@@ -75,19 +75,19 @@
     color:var(--live);letter-spacing:.2px}
   .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--live)}
   .rows{background:var(--surface);border-radius:16px;overflow:hidden}
-  .m{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;gap:6px;padding:12px 13px;
+  .m{display:grid;grid-template-columns:1fr 78px 1fr;align-items:center;gap:6px;padding:13px 14px;
     position:relative;cursor:pointer}
-  .m+.m::before{content:"";position:absolute;top:0;right:13px;left:13px;height:1px;background:var(--hair)}
+  .m+.m::before{content:"";position:absolute;top:0;right:14px;left:14px;height:1px;background:var(--hair)}
   .m:active{background:rgba(255,255,255,.035)}
   .team{display:flex;align-items:center;gap:9px;min-width:0}
   .team.away{flex-direction:row-reverse}
-  .team .lg{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
-  .team .nm{font-size:13.5px;font-weight:600;color:#e8eaee;line-height:1.25;overflow:hidden;
+  .team .lg{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
+  .team .nm{font-size:14px;font-weight:600;color:#eceef1;line-height:1.25;overflow:hidden;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
   .team.home .nm{text-align:right}
   .team.away .nm{text-align:left}
   .mid{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-  .sc{display:flex;align-items:baseline;gap:6px;font-size:19px;font-weight:800;color:#fff;
+  .sc{display:flex;align-items:baseline;gap:6px;font-size:20px;font-weight:800;color:#fff;
     font-variant-numeric:tabular-nums;letter-spacing:.2px;line-height:1.1}
   .sc .sep{color:#565b63;font-weight:600;font-size:14px}
   .sc.soon{font-size:14px;font-weight:700;color:#d2d5da;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -117,7 +117,7 @@
   .sh{display:grid;grid-template-columns:1fr 104px 1fr;align-items:start;gap:8px}
   .sh-team{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
   .sh-team img{width:52px;height:52px;object-fit:contain}
-  .sh-team .nm{font-size:12.5px;font-weight:600;text-align:center;line-height:1.3;color:#dfe2e7}
+  .sh-team .nm{font-size:13px;font-weight:600;text-align:center;line-height:1.3;color:#dfe2e7}
   .sh-mid{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:6px}
   .sh-score{font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
   .sh-status{font-size:11px;font-weight:700;color:var(--tx-2)}
@@ -307,7 +307,7 @@
 
   function setUpdated(){
     if(!S.lastOk) return;
-    $updated.innerHTML = "آخر تحديث <b>"+hmFmt.format(new Date(S.lastOk))+"</b><br>بيتحدّث لوحده";
+    $updated.innerHTML = "آخر تحديث <b>"+timeFmt.format(new Date(S.lastOk))+"</b>";
   }
 
   function loadDay(off,force){
@@ -433,7 +433,7 @@
   /* ================= match view ================= */
   var EV_ICON = {
     "هدف":"⚽","هدف عكسي":"⚽","ركلة جزاء":"⚽","بطاقة صفراء":"🟨","بطاقة حمراء":"🟥",
-    "Substitution":"🔁","تبديل":"🔁","إصابة":"➕","ركلة جزاء ضائعة":"❌","هدف ملغي":"🚫"
+    "Substitution":"⇄","تبديل":"⇄","إصابة":"➕","ركلة جزاء ضائعة":"❌","هدف ملغي":"🚫"
   };
   var EV_NAME = {"Substitution":"تبديل","Yellow Card":"بطاقة صفراء","Red Card":"بطاقة حمراء","Goal":"هدف","Penalty":"ركلة جزاء","Own Goal":"هدف عكسي"};
   function evName(n){ return EV_NAME[n] || n || "حدث"; }
@@ -442,7 +442,7 @@
     if(name && name.indexOf("هدف")>-1) return "⚽";
     if(name && name.indexOf("صفراء")>-1) return "🟨";
     if(name && name.indexOf("حمراء")>-1) return "🟥";
-    if(name && (name.indexOf("Substitution")>-1 || name.indexOf("تبديل")>-1)) return "🔁";
+    if(name && (name.indexOf("Substitution")>-1 || name.indexOf("تبديل")>-1)) return "⇄";
     return "•";
   }
 
@@ -475,12 +475,12 @@
 
     var statusTxt = isLive(g) ? liveLabel(g) : (g.statusText||"");
     var meta = [];
-    meta.push('🕒 '+esc(timeFmt.format(new Date(g.startTime)))+' · '+esc(dayFmt.format(new Date(g.startTime)).replace(/،/g,"")));
+    meta.push(esc(timeFmt.format(new Date(g.startTime)))+' · '+esc(dayFmt.format(new Date(g.startTime)).replace(/،/g,"")));
     if(g.venue && g.venue.name){
       var cap = g.venue.capacity ? (new Intl.NumberFormat("ar-EG-u-nu-latn").format(g.venue.capacity)) : "";
-      meta.push('🏟 '+esc(g.venue.name)+(cap?(' · '+cap+' متفرج'):''));
+      meta.push(esc(g.venue.name)+(cap?(' · '+cap+' متفرج'):''));
     }
-    if(g.officials && g.officials.length){ meta.push('👤 الحكم: '+esc(g.officials[0].name)); }
+    if(g.officials && g.officials.length){ meta.push('الحكم '+esc(g.officials[0].name)); }
     if(g.stageName && g.stageName !== "Regular Season"){ meta.push(esc(g.stageName)); }
 
     var html = '<div class="hero">'+
@@ -501,7 +501,7 @@
       return s.homeCompetitorScore !== undefined && s.homeCompetitorScore >= 0 && (s.name||"").indexOf("الحالي") === -1;
     });
     if(halves.length){
-      html += '<div class="card"><h3><span class="ico">⏱</span>نتيجة الأشواط</h3><div class="halves">';
+      html += '<div class="card"><h3>نتيجة الأشواط</h3><div class="halves">';
       halves.slice(0,3).forEach(function(s){
         var hn = (s.name||"").indexOf("نهاية") > -1 ? "النتيجة" : (s.name||"");
         if(hn === "شوط") hn = "الشوط الأول";
@@ -512,7 +512,7 @@
 
     // الأحداث
     var evs = (g.events||[]).slice().sort(function(x,y){ return (x.order||0)-(y.order||0); });
-    html += '<div class="card"><h3><span class="ico">⚡</span>الأهداف والبطاقات</h3><div class="body">';
+    html += '<div class="card"><h3>الأهداف والبطاقات</h3><div class="body">';
     if(!evs.length){
       html += '<div class="note">'+(isSoon(g)
         ? "الماتش لسه ما بدأش، فمفيش أحداث لحد دلوقتي."
@@ -535,7 +535,7 @@
     // التشكيل
     var luH = h.lineups||{}, luA = a.lineups||{};
     var hasLU = (luH.members&&luH.members.length) || (luA.members&&luA.members.length);
-    html += '<div class="card"><h3><span class="ico">👕</span>التشكيل</h3>';
+    html += '<div class="card"><h3>التشكيل</h3>';
     if(!hasLU){
       html += '<div class="note">التشكيل مش متاح من المصدر للماتش ده'+(isSoon(g)?" (بيظهر عادةً قبل الماتش بنحو ساعة).":".")+'</div></div>';
     } else {
@@ -543,7 +543,7 @@
     }
 
     // الإحصائيات
-    html += '<div class="card"><h3><span class="ico">📊</span>الإحصائيات</h3><div class="note">'+
+    html += '<div class="card"><h3>الإحصائيات</h3><div class="note">'+
       'المصدر مش بيوفّر إحصائيات الماتش (استحواذ، تسديدات…) على الويب.'+
       ' اللي متاح: النتيجة، دقيقة اللايف، نتيجة الأشواط، الأهداف والبطاقات والتبديلات، والتشكيل.'+
       '</div></div>';
